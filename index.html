@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foliū XX — Liber Chronicarum (1493) | Ahmed Ali</title>
+    <meta name="description" content="Nobility, Nineveh, and Idolatry: Reading Three Lessons on a Single Leaf of the 1493 Nuremberg Chronicle (Foliū XX). Research by Ahmed Ali.">
+
+    <!-- Browser Tab Favicon & Apple Touch Icon -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+
+    <!-- Open Graph / Social Link Preview (Phone Sharing & Google Search) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Foliū XX — Liber Chronicarum (1493) | Ahmed Ali">
+    <meta property="og:description" content="Nobility, Nineveh, and Idolatry: Reading Three Lessons on a Single Leaf of the Nuremberg Chronicle (1493).">
+    <meta property="og:image" content="logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Foliū XX — Liber Chronicarum (1493) | Ahmed Ali">
+    <meta name="twitter:description" content="Nobility, Nineveh, and Idolatry: Reading Three Lessons on a Single Leaf of the Nuremberg Chronicle (1493).">
+    <meta name="twitter:image" content="logo.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    <script>
+        function handleFolioImgError(imgEl, label) {
+            const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="100%" height="100%">
+                <rect width="420" height="260" fill="#EAE0CE"/>
+                <rect x="8" y="8" width="404" height="244" fill="none" stroke="#8C661D" stroke-width="2"/>
+                <text x="210" y="105" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#8E241E">Foliū XX • Liber Chronicarum (1493)</text>
+                <text x="210" y="135" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#1C1814">${label}</text>
+                <text x="210" y="160" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="11" fill="#463E35">Save screenshot as mainpic.png in this folder</text>
+            </svg>`;
+            imgEl.onerror = null;
+            imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgMarkup);
+        }
+
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F4EDE1',
+                        paperAlt: '#EAE0CE',
+                        ink: '#1C1814',
+                        inkSoft: '#463E35',
+                        rubric: '#8E241E',
+                        gold: '#9E7424',
+                        goldLight: '#F3E9D2',
+                        rule: '#B7A78B'
+                    },
+                    fontFamily: {
+                        blackletter: ['"UnifrakturMaguntia"', 'serif'],
+                        roman: ['"Cinzel"', 'Georgia', 'serif'],
+                        body: ['"EB Garamond"', 'Georgia', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F4EDE1;
+            color: #1C1814;
+            font-family: 'EB Garamond', Georgia, serif;
+            background-image: repeating-linear-gradient(
+                0deg,
+                rgba(28, 24, 20, 0.022) 0px,
+                rgba(28, 24, 20, 0.022) 1px,
+                transparent 1px,
+                transparent 5px
+            );
+        }
+
+        /* Woodcut Drop Cap */
+        .dropcap {
+            float: left;
+            font-family: 'UnifrakturMaguntia', serif;
+            font-size: 3rem;
+            line-height: 0.85;
+            padding: 5px 9px 3px 9px;
+            margin: 2px 10px 2px 0;
+            color: #8E241E;
+            background-color: #EAE0CE;
+            border: 1.5px solid #1C1814;
+            outline: 1px solid #9E7424;
+            outline-offset: -4px;
+        }
+
+        /* Traditional Printer's Border */
+        .folio-border {
+            border: 3px double #1C1814;
+        }
+        .gold-border {
+            border: 3px double #8C661D;
+        }
+
+        /* Hanging Indent */
+        .hanging-indent {
+            padding-left: 2rem;
+            text-indent: -2rem;
+        }
+
+        /* Cropped Views of mainpic.png */
+        .crop-nobility { object-fit: cover; object-position: 50% 4%; }
+        .crop-ninus { object-fit: cover; object-position: 50% 43%; }
+        .crop-woodcut { object-fit: cover; object-position: 50% 69%; }
+        .crop-idolatry { object-fit: cover; object-position: 50% 96%; }
+
+        /* Lightbox Zoom Viewport */
+        #lightbox-stage {
+            cursor: grab;
+        }
+        #lightbox-stage:active {
+            cursor: grabbing;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-rubric selection:text-paper">
+
+    <!-- Top Gold Leaf Hairline -->
+    <div class="h-1 w-full bg-gradient-to-r from-gold via-amber-500 to-gold"></div>
+
+    <!-- Sticky 1493 Running Header -->
+    <header class="sticky top-0 z-40 w-full bg-paper/95 backdrop-blur-sm border-b border-ink">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-2 pb-1.5 border-b border-rule flex flex-wrap items-center justify-between gap-2">
+            <button onclick="switchChapter('prospectus')" class="flex items-center gap-2.5 font-blackletter text-xl sm:text-2xl text-ink hover:text-rubric cursor-pointer">
+                <img src="logo.png" alt="Foliū XX Emblem" class="w-8 h-8 sm:w-9 sm:h-9 object-contain border border-gold bg-paperAlt p-0.5" onerror="this.style.display='none'">
+                <span>Secunda etas mūdi</span>
+            </button>
+            <span class="hidden md:inline font-roman text-[11px] uppercase tracking-[0.2em] text-gold font-bold">
+                Liber Chronicarum • Nuremberg, 1493
+            </span>
+            <button onclick="switchChapter('leaf')" class="font-blackletter text-xl sm:text-2xl text-rubric hover:text-gold cursor-pointer">
+                Foliū XX
+            </button>
+        </div>
+
+        <!-- Chapter Tabs (Wrapped, No Scrollbars) -->
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <nav class="flex flex-wrap pt-1.5 gap-1">
+                <button onclick="switchChapter('prospectus')" id="chap-btn-prospectus" class="chap-tab px-3 py-1.5 font-roman text-xs uppercase tracking-wider font-bold bg-ink text-paper border-t border-l border-r border-ink cursor-pointer">
+                    I. Prospectus
+                </button>
+                <button onclick="switchChapter('leaf')" id="chap-btn-leaf" class="chap-tab px-3 py-1.5 font-roman text-xs uppercase tracking-wider font-semibold bg-paperAlt text-ink border-t border-l border-r border-rule hover:bg-goldLight cursor-pointer">
+                    II. Foliū XX Leaf
+                </button>
+                <button onclick="switchChapter('lessons')" id="chap-btn-lessons" class="chap-tab px-3 py-1.5 font-roman text-xs uppercase tracking-wider font-semibold bg-paperAlt text-ink border-t border-l border-r border-rule hover:bg-goldLight cursor-pointer">
+                    III. Three Lessons
+                </button>
+                <button onclick="switchChapter('woodcut')" id="chap-btn-woodcut" class="chap-tab px-3 py-1.5 font-roman text-xs uppercase tracking-wider font-semibold bg-paperAlt text-ink border-t border-l border-r border-rule hover:bg-goldLight cursor-pointer">
+                    IV. Nineveh Woodcut
+                </button>
+                <button onclick="switchChapter('sources')" id="chap-btn-sources" class="chap-tab px-3 py-1.5 font-roman text-xs uppercase tracking-wider font-semibold bg-paperAlt text-ink border-t border-l border-r border-rule hover:bg-goldLight cursor-pointer">
+                    V. Sources &amp; Credits
+                </button>
+                <button onclick="switchChapter('summary')" id="chap-btn-summary" class="chap-tab px-3 py-1.5 font-roman text-xs uppercase tracking-wider font-semibold bg-paperAlt text-ink border-t border-l border-r border-rule hover:bg-goldLight cursor-pointer">
+                    VI. Quick Summary
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7">
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER I: PROSPECTUS                                     -->
+        <!-- ========================================================= -->
+        <section id="chap-prospectus" class="chapter-panel">
+            <div class="border-b-2 border-ink pb-5 mb-6 text-center">
+                <p class="font-roman text-xs uppercase tracking-[0.22em] text-rubric font-bold mb-1">
+                    ¶ Tractatus de Folio Vicesimo • MCCCCXCIII
+                </p>
+                <h1 class="font-roman text-2xl sm:text-4xl font-bold text-ink leading-tight mb-1.5">
+                    Nobility, Nineveh, and Idolatry
+                </h1>
+                <p class="font-body italic text-lg sm:text-xl text-inkSoft">
+                    Reading Three Lessons on a Single Leaf of the Nuremberg Chronicle (1493)
+                </p>
+                <p class="text-xs sm:text-sm text-inkSoft mt-3">
+                    <strong>Ahmed Ali</strong> &nbsp;•&nbsp; Prof. Peters &nbsp;•&nbsp; Unit 3 Prospectus &amp; Annotated Bibliography &nbsp;•&nbsp; Nov. 15, 2026
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-6">
+                <div class="lg:col-span-8 space-y-5">
+                    <!-- Research Question -->
+                    <div class="gold-border bg-goldLight/40 p-4 sm:p-5">
+                        <span class="font-roman text-[11px] uppercase tracking-widest text-rubric font-bold block mb-1">
+                            ¶ Guiding Research Question
+                        </span>
+                        <blockquote class="font-body italic text-lg sm:text-xl text-ink leading-relaxed">
+                            “How do the text explaining social class, the history of King Ninus, and the woodcut illustration of Nineveh on Foliū XX of the 1493 Nuremberg Chronicle show what late-medieval Europeans were worried about regarding power, morality, and history?”
+                        </blockquote>
+                    </div>
+
+                    <!-- Two-Column Prospectus Overview -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-base leading-relaxed">
+                        <div class="border border-ink p-4 bg-paper">
+                            <h2 class="font-roman text-xs uppercase tracking-wider font-bold text-rubric border-b border-rule pb-1 mb-2.5">
+                                ¶ Why Focus on Foliū XX?
+                            </h2>
+                            <p class="mb-2.5">
+                                <span class="dropcap">P</span>rinted by Anton Koberger in 1493, the <em>Liber Chronicarum</em> is often viewed as a vast encyclopedia. Yet <strong>Foliū XX</strong>—part of the <em>Secunda etas mūdi</em> (Second Age of the World)—packs three distinct lessons onto one sheet: the origins of nobility, King Ninus and Jonah, and the birth of idolatry.
+                            </p>
+                            <p class="text-sm text-inkSoft">
+                                By drawing ancient Assyrian Nineveh as a walled medieval European town, 15th-century scholars blended Scripture, classical history, and local surroundings on a single page.
+                            </p>
+                        </div>
+
+                        <div class="border border-ink p-4 bg-paper">
+                            <h2 class="font-roman text-xs uppercase tracking-wider font-bold text-rubric border-b border-rule pb-1 mb-2.5">
+                                ¶ Historiographical Approach
+                            </h2>
+                            <p class="mb-2.5">
+                                Most studies separate printing mechanics (Adrian Wilson on Michael Wolgemut and Wilhelm Pleydenwurff) from Renaissance print history (David and Peter Parshall). Few examine how text and image interact on one leaf.
+                            </p>
+                            <p class="text-sm text-inkSoft">
+                                Reading Hartmann Schedel’s moral warnings alongside recycled European cityscapes reveals how early print shops taught civic and religious lessons to Latin readers.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Three-Part Paper Structure -->
+                    <div class="border border-ink bg-paperAlt/50 p-4">
+                        <h3 class="font-roman text-xs uppercase tracking-wider font-bold text-ink border-b border-rule pb-1.5 mb-2.5">
+                            ¶ Three-Part Analytical Method
+                        </h3>
+                        <ol class="list-decimal list-inside space-y-1.5 text-sm sm:text-base text-ink">
+                            <li><strong>Textual Analysis:</strong> Translates Schedel’s five causes of nobility, warnings against tyranny, and the transition into King Ninus, Jonah, and idolatry.</li>
+                            <li><strong>Art Deconstruction:</strong> Examines the <em>NINIVE</em> woodcut to see why Gothic towers, drawbridges, and stone walls stood in for buried Assyrian ruins.</li>
+                            <li><strong>Synthesis:</strong> Places the leaf’s layout inside <em>Secunda etas mūdi</em> as a window into late-medieval Christian ideas of power and sin.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Right Column: Click-to-Zoom Specimen Plate -->
+                <figure class="lg:col-span-4 folio-border bg-paper p-3">
+                    <div class="flex items-center justify-between border-b border-rule pb-1 mb-2">
+                        <span class="font-roman text-[10px] font-bold uppercase tracking-wider text-rubric">Plate I • Primary Leaf</span>
+                        <button onclick="openLightbox('mainpic.png', 'Foliū XX — Liber Chronicarum (Nuremberg, 1493)')" class="font-roman text-[10px] uppercase tracking-wider text-gold font-bold underline hover:text-rubric cursor-pointer">
+                            Zoom Scan ⤢
+                        </button>
+                    </div>
+                    <div onclick="openLightbox('mainpic.png', 'Foliū XX — Liber Chronicarum (Nuremberg, 1493)')" class="relative group border border-ink bg-paperAlt cursor-zoom-in overflow-hidden">
+                        <img src="mainpic.png" alt="Folio XX of the 1493 Nuremberg Chronicle" class="w-full h-auto block" onerror="handleFolioImgError(this, 'Foliū XX (1493)')">
+                        <span class="absolute bottom-2 right-2 bg-ink/90 text-paper font-roman text-[10px] uppercase tracking-wider px-2 py-0.5 border border-gold opacity-90 group-hover:bg-rubric">
+                            Click to Enlarge
+                        </span>
+                    </div>
+                    <figcaption class="mt-2 pt-2 border-t border-rule text-xs text-inkSoft italic">
+                        <strong>Foliū XX, <em>Liber Chronicarum</em> (1493).</strong> Original uncolored impression sourced from the Osher Map Library (Univ. of Southern Maine). Click image to zoom.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER II: INTERACTIVE FOLIŪ XX LEAF                     -->
+        <!-- ========================================================= -->
+        <section id="chap-leaf" class="chapter-panel hidden">
+            <div class="border-b-2 border-ink pb-3 mb-5 flex flex-wrap items-end justify-between gap-2">
+                <div>
+                    <span class="font-roman text-xs uppercase tracking-[0.2em] text-rubric font-bold block">¶ Material Artifact</span>
+                    <h2 class="font-roman text-2xl sm:text-3xl font-bold text-ink">Foliū XX Broadsheet &amp; Parallel Reader</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="inline-flex border border-ink bg-paper divide-x divide-ink">
+                        <button onclick="setLeafEdition('uncolored')" id="leaf-ed-uncolored" class="px-2.5 py-1 font-roman text-xs uppercase font-bold bg-ink text-paper cursor-pointer">
+                            1493 Uncolored (Osher Map Library)
+                        </button>
+                        <button onclick="setLeafEdition('colored')" id="leaf-ed-colored" class="px-2.5 py-1 font-roman text-xs uppercase font-semibold text-ink hover:bg-goldLight cursor-pointer">
+                            Hand-Colored (Library of Congress)
+                        </button>
+                    </div>
+                    <button id="leaf-zoom-btn" onclick="openLightbox(currentLeafImg, currentLeafCaption)" class="px-3 py-1 bg-ink text-paper font-roman text-xs uppercase tracking-wider font-bold border border-gold hover:bg-rubric cursor-pointer">
+                        Open Fullscreen Zoom ⤢
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 Key Terms Strip -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 border border-ink bg-paperAlt/45 mb-5 divide-y sm:divide-y-0 sm:divide-x divide-ink">
+                <div class="p-2.5">
+                    <span class="font-roman text-[10px] uppercase tracking-wider text-rubric font-bold">Running Head</span>
+                    <p class="font-blackletter text-base text-ink">Secunda etas mūdi</p>
+                    <p class="text-xs text-inkSoft">Second Age of the World (post-Flood).</p>
+                </div>
+                <div class="p-2.5">
+                    <span class="font-roman text-[10px] uppercase tracking-wider text-rubric font-bold">Leaf Number</span>
+                    <p class="font-blackletter text-base text-ink">Foliū XX</p>
+                    <p class="text-xs text-inkSoft">Physical sheet (<em>folium</em>) No. 20.</p>
+                </div>
+                <div class="p-2.5">
+                    <span class="font-roman text-[10px] uppercase tracking-wider text-gold font-bold">Nobility Maxim</span>
+                    <p class="font-body italic font-bold text-sm text-ink">“ali īv tutibus notabilis”</p>
+                    <p class="text-xs text-inkSoft">Notable above others in virtues.</p>
+                </div>
+                <div class="p-2.5">
+                    <span class="font-roman text-[10px] uppercase tracking-wider text-gold font-bold">Idolatry Maxim</span>
+                    <p class="font-body italic font-bold text-sm text-ink">“oīm malī principiū”</p>
+                    <p class="text-xs text-inkSoft">The beginning of all wickedness.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left: Clickable Regions on mainpic.png / coloredpic.png -->
+                <div class="lg:col-span-5 folio-border bg-paper p-3">
+                    <div class="flex items-center justify-between border-b border-rule pb-1 mb-2 text-xs">
+                        <span class="font-roman uppercase tracking-wider text-inkSoft font-bold">Select Text Block</span>
+                        <button onclick="openLightbox(currentLeafImg, currentLeafCaption)" class="font-roman uppercase tracking-wider text-rubric font-bold underline cursor-pointer">
+                            Zoom Image ⤢
+                        </button>
+                    </div>
+                    <div class="relative w-full border border-ink bg-paperAlt overflow-hidden select-none">
+                        <img id="folio-leaf-img" src="mainpic.png" alt="Foliū XX Scan" class="w-full h-auto block" onerror="handleFolioImgError(this, 'Foliū XX (mainpic.png / coloredpic.png)')">
+
+                        <button onclick="selectZone('text1')" id="zone-btn-text1" style="top: 4.5%; left: 4%; width: 45.5%; height: 34.5%;" class="folio-overlay absolute border-2 border-rubric bg-rubric/20 hover:bg-rubric/30 cursor-pointer flex items-start justify-start p-1">
+                            <span class="bg-rubric text-paper font-roman text-[9px] font-bold uppercase px-1.5 py-0.5">I. Nobility</span>
+                        </button>
+
+                        <button onclick="selectZone('text2')" id="zone-btn-text2" style="top: 4.5%; left: 50.5%; width: 45.5%; height: 34.5%;" class="folio-overlay absolute border border-gold bg-amber-300/15 hover:bg-amber-300/30 cursor-pointer flex items-start justify-end p-1">
+                            <span class="bg-ink text-paper font-roman text-[9px] font-bold uppercase px-1.5 py-0.5">II. Tyranny</span>
+                        </button>
+
+                        <button onclick="selectZone('text3')" id="zone-btn-text3" style="top: 39.5%; left: 4%; width: 92%; height: 15.5%;" class="folio-overlay absolute border border-gold bg-amber-300/15 hover:bg-amber-300/30 cursor-pointer flex items-start justify-start p-1">
+                            <span class="bg-ink text-paper font-roman text-[9px] font-bold uppercase px-1.5 py-0.5">III. Ninus &amp; Jonah</span>
+                        </button>
+
+                        <button onclick="selectZone('woodcut')" id="zone-btn-woodcut" style="top: 55.5%; left: 4%; width: 92%; height: 34.5%;" class="folio-overlay absolute border border-gold bg-amber-300/10 hover:bg-amber-300/25 cursor-pointer flex items-start justify-start p-1">
+                            <span class="bg-ink text-paper font-roman text-[9px] font-bold uppercase px-1.5 py-0.5">Woodcut: NINIVE</span>
+                        </button>
+
+                        <button onclick="selectZone('text4')" id="zone-btn-text4" style="top: 90.5%; left: 4%; width: 92%; height: 6.5%;" class="folio-overlay absolute border border-gold bg-amber-300/15 hover:bg-amber-300/30 cursor-pointer flex items-center justify-end pr-1">
+                            <span class="bg-ink text-paper font-roman text-[9px] font-bold uppercase px-1.5 py-0.5">IV. Idolatry</span>
+                        </button>
+                    </div>
+                    <p id="folio-source-caption" class="mt-2 pt-1.5 border-t border-rule text-xs text-inkSoft italic">
+                        Original uncolored 1493 leaf courtesy of the <strong>Osher Map Library</strong>, University of Southern Maine.
+                    </p>
+                </div>
+
+                <!-- Right: Latin / English Reader -->
+                <div class="lg:col-span-7 border border-ink bg-paper">
+                    <div class="bg-paperAlt px-4 py-2.5 border-b border-ink flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span id="viewer-badge" class="font-roman text-[10px] font-bold uppercase tracking-widest text-rubric">¶ TEXT I • UPPER LEFT COLUMN</span>
+                            <h3 id="viewer-title" class="font-body text-lg sm:text-xl font-bold text-ink">Origins of Nobility: Necessity, Peace, Bravery &amp; Wealth</h3>
+                        </div>
+                        <div class="inline-flex border border-ink bg-paper divide-x divide-ink">
+                            <button onclick="setReaderMode('parallel')" id="mode-parallel" class="px-2.5 py-1 font-roman text-[11px] uppercase font-bold bg-ink text-paper cursor-pointer">Parallel</button>
+                            <button onclick="setReaderMode('english')" id="mode-english" class="px-2.5 py-1 font-roman text-[11px] uppercase font-semibold text-ink hover:bg-goldLight cursor-pointer">English</button>
+                            <button onclick="setReaderMode('latin')" id="mode-latin" class="px-2.5 py-1 font-roman text-[11px] uppercase font-semibold text-ink hover:bg-goldLight cursor-pointer">Latin</button>
+                        </div>
+                    </div>
+
+                    <div class="p-4 space-y-3.5">
+                        <div id="reader-columns" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div id="col-latin" class="p-3 bg-paperAlt/50 border border-rule max-h-[330px] overflow-y-auto">
+                                <span class="font-roman text-[10px] font-bold uppercase tracking-wider text-rubric block border-b border-rule pb-1 mb-1.5">1493 Latin Transcription</span>
+                                <p id="viewer-latin" class="font-body text-sm sm:text-[15px] leading-relaxed text-ink whitespace-pre-line"></p>
+                            </div>
+                            <div id="col-english" class="p-3 bg-paper border border-rule max-h-[330px] overflow-y-auto">
+                                <span class="font-roman text-[10px] font-bold uppercase tracking-wider text-ink block border-b border-rule pb-1 mb-1.5">English Translation</span>
+                                <p id="viewer-english" class="font-body text-sm sm:text-[15px] leading-relaxed text-ink whitespace-pre-line"></p>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-goldLight/45 border-l-4 border-gold border-t border-r border-b border-rule">
+                            <span class="font-roman text-[10px] uppercase tracking-widest font-bold text-gold block mb-0.5">¶ Historical Note</span>
+                            <p id="viewer-analysis" class="font-body text-sm sm:text-base text-ink leading-snug"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER III: THREE LESSONS                                -->
+        <!-- ========================================================= -->
+        <section id="chap-lessons" class="chapter-panel hidden">
+            <div class="border-b-2 border-ink pb-3 mb-5 flex flex-col md:flex-row md:items-end justify-between gap-3">
+                <div>
+                    <span class="font-roman text-xs uppercase tracking-[0.2em] text-rubric font-bold block">¶ Tres Doctrinae</span>
+                    <h2 class="font-roman text-2xl sm:text-3xl font-bold text-ink">Three Lessons on a Single Leaf</h2>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button onclick="switchLesson('nobility')" id="tab-nobility" class="lesson-tab px-3.5 py-1.5 font-roman text-xs uppercase tracking-wider font-bold bg-rubric text-paper border border-ink cursor-pointer">
+                        1. Origins of Nobility
+                    </button>
+                    <button onclick="switchLesson('nineveh')" id="tab-nineveh" class="lesson-tab px-3.5 py-1.5 font-roman text-xs uppercase tracking-wider font-semibold bg-paperAlt text-ink border border-rule hover:bg-goldLight cursor-pointer">
+                        2. Ninus &amp; Jonah
+                    </button>
+                    <button onclick="switchLesson('idolatry')" id="tab-idolatry" class="lesson-tab px-3.5 py-1.5 font-roman text-xs uppercase tracking-wider font-semibold bg-paperAlt text-ink border border-rule hover:bg-goldLight cursor-pointer">
+                        3. Origins of Idolatry
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lesson 1: Nobility -->
+            <div id="lesson-nobility" class="lesson-panel">
+                <div class="folio-border bg-paper p-5">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-ink pb-3 mb-4">
+                        <div>
+                            <span class="font-roman text-[10px] font-bold uppercase tracking-widest text-rubric block">¶ Lesson I • Upper Columns of Foliū XX</span>
+                            <h3 class="font-body text-xl sm:text-2xl font-bold text-ink">Five Causes of Nobility &amp; Warnings Against Tyranny</h3>
+                        </div>
+                        <button onclick="switchChapter('leaf'); selectZone('text1');" class="font-roman text-xs uppercase tracking-wider text-rubric font-bold underline hover:text-gold cursor-pointer">
+                            View on Foliū XX Leaf →
+                        </button>
+                    </div>
+
+                    <blockquote class="mb-4 p-3 bg-goldLight/40 border-l-4 border-gold font-body italic text-base text-ink">
+                        “Hinc dictus est nobilis quasi pre aliis in virtutibus notabilis.” — From this he was called <strong>noble</strong>, as if <strong>notable</strong> above others in virtues.
+                    </blockquote>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-ink">
+                        <div class="p-3.5 border-r border-b border-ink">
+                            <span class="font-roman text-[10px] font-bold text-gold uppercase">Cause I • Necessity</span>
+                            <h4 class="font-body font-bold text-lg text-ink">Restraining Evil</h4>
+                            <p class="text-sm text-inkSoft">Prudent leaders were chosen to protect the good and restrain the wicked. St. Jerome warns nobles never to fall below ancestral virtue.</p>
+                        </div>
+                        <div class="p-3.5 border-r border-b border-ink">
+                            <span class="font-roman text-[10px] font-bold text-gold uppercase">Cause II • Civic Peace</span>
+                            <h4 class="font-body font-bold text-lg text-ink">Guiding Commoners</h4>
+                            <p class="text-sm text-inkSoft">Because commoners (<em>plebium</em>) followed popular opinion rather than sound judgment, rulers of noble birth preserved public peace.</p>
+                        </div>
+                        <div class="p-3.5 border-r border-b border-ink">
+                            <span class="font-roman text-[10px] font-bold text-gold uppercase">Cause III • Heroism</span>
+                            <h4 class="font-body font-bold text-lg text-ink">Defending the Homeland</h4>
+                            <p class="text-sm text-inkSoft">Communities besieged by enemies granted perpetual hereditary nobility to whoever liberated the fatherland.</p>
+                        </div>
+                        <div class="p-3.5 border-r border-b border-ink">
+                            <span class="font-roman text-[10px] font-bold text-gold uppercase">Cause IV • Wealth &amp; Survival</span>
+                            <h4 class="font-body font-bold text-lg text-ink">Famine Bargains</h4>
+                            <p class="text-sm text-inkSoft">During severe famines, starving populations surrendered land and freedom to wealthy lords in exchange for food.</p>
+                        </div>
+                        <div class="p-3.5 border-r border-b border-ink">
+                            <span class="font-roman text-[10px] font-bold text-gold uppercase">Cause V • Oracle or Force</span>
+                            <h4 class="font-body font-bold text-lg text-ink">Divine Choice vs. Tyranny</h4>
+                            <p class="text-sm text-inkSoft">Few dynasties were chosen by God—<strong>David</strong> endured, while <strong>Saul</strong> and <strong>Jeroboam</strong> failed. Most seized power through violence.</p>
+                        </div>
+                        <div class="p-3.5 border-r border-b border-ink bg-rubric text-paper">
+                            <span class="font-roman text-[10px] font-bold uppercase text-amber-200">¶ Ecclesiasticus 10</span>
+                            <h4 class="font-body font-bold text-lg">Fall of Proud Princes</h4>
+                            <p class="text-sm text-paper/95"><em>“God hath overturned the thrones of proud princes, and hath set up the meek.”</em> Pride destroys both pagan and Christian houses.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson 2: Ninus & Jonah -->
+            <div id="lesson-nineveh" class="lesson-panel hidden">
+                <div class="folio-border bg-paper p-5">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-ink pb-3 mb-4">
+                        <div>
+                            <span class="font-roman text-[10px] font-bold uppercase tracking-widest text-rubric block">¶ Lesson II • Middle Span of Foliū XX</span>
+                            <h3 class="font-body text-xl sm:text-2xl font-bold text-ink">King Ninus of Assyria &amp; Prophet Jonah</h3>
+                        </div>
+                        <button onclick="switchChapter('leaf'); selectZone('text3');" class="font-roman text-xs uppercase tracking-wider text-rubric font-bold underline hover:text-gold cursor-pointer">
+                            View on Foliū XX Leaf →
+                        </button>
+                    </div>
+
+                    <blockquote class="mb-4 p-3 bg-goldLight/40 border-l-4 border-gold font-body italic text-base text-ink">
+                        “Niniuem sive Ninin trium dierum itinere civitatem grandem condidit Ninus rex assiriorum...” — King Ninus founded Nineveh, a vast city of three days’ journey.
+                    </blockquote>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="p-4 bg-paperAlt/50 border border-ink space-y-2">
+                            <span class="font-roman text-xs uppercase tracking-wider font-bold text-ink block border-b border-rule pb-1">Classical History • King Ninus</span>
+                            <ul class="space-y-1.5 text-sm sm:text-base text-inkSoft">
+                                <li><strong class="text-ink">• Founded Nineveh:</strong> After his father Belus died, Ninus built Nineveh (modern Mosul, Iraq), a vast capital “of three days’ journey.”</li>
+                                <li><strong class="text-ink">• Restless Conquest:</strong> Broke ancient peaceful customs, subduing the East all the way to Libya.</li>
+                                <li><strong class="text-ink">• War with Zoroaster:</strong> Defeated King Zoroaster of Bactria (credited with inventing magic and astrology), then died—leaving the empire to young <strong>Ninyas</strong> and Queen <strong>Semiramis</strong>.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 bg-paperAlt/50 border border-ink space-y-2">
+                            <span class="font-roman text-xs uppercase tracking-wider font-bold text-rubric block border-b border-rule pb-1">Biblical Narrative • Prophet Jonah</span>
+                            <ul class="space-y-1.5 text-sm sm:text-base text-inkSoft">
+                                <li><strong class="text-ink">• Sent to Nineveh:</strong> Without a paragraph break, Schedel pivots to Jonah, sent by God to preach repentance to Nineveh’s sinners.</li>
+                                <li><strong class="text-ink">• Fearing God’s Mercy:</strong> Realizing God would forgive the city and make his doom prophecy seem false, Jonah fled by ship.</li>
+                                <li><strong class="text-ink">• Swallowed by the Whale:</strong> Cast into the sea during a storm, Jonah was swallowed by a sea monster (<em>a ceto deglutitus est</em>).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lesson 3: Idolatry -->
+            <div id="lesson-idolatry" class="lesson-panel hidden">
+                <div class="folio-border bg-paper p-5">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-ink pb-3 mb-4">
+                        <div>
+                            <span class="font-roman text-[10px] font-bold uppercase tracking-widest text-rubric block">¶ Lesson III • Bottom Lines of Foliū XX</span>
+                            <h3 class="font-body text-xl sm:text-2xl font-bold text-ink">Three Origins of Idolatry (“The Beginning of All Wickedness”)</h3>
+                        </div>
+                        <button onclick="switchChapter('leaf'); selectZone('text4');" class="font-roman text-xs uppercase tracking-wider text-rubric font-bold underline hover:text-gold cursor-pointer">
+                            View on Foliū XX Leaf →
+                        </button>
+                    </div>
+
+                    <blockquote class="mb-4 p-3 bg-goldLight/40 border-l-4 border-gold font-body italic text-base text-ink">
+                        “Idolatrie scelus execrandum quod fuit omnis mali principium his temporibus initium sumpsit.” — The execrable crime of idolatry, the beginning of all wickedness, began in these times.
+                    </blockquote>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 border-t border-l border-ink">
+                        <div class="p-4 border-r border-b border-ink">
+                            <span class="font-blackletter text-xl text-rubric block">I. Affectio</span>
+                            <h4 class="font-body font-bold text-lg text-ink mb-1">Affection for Loved Ones</h4>
+                            <p class="text-sm text-inkSoft">Decorating statues out of love and grief for absent or deceased family members gradually turned into worship.</p>
+                        </div>
+                        <div class="p-4 border-r border-b border-ink">
+                            <span class="font-blackletter text-xl text-gold block">II. Timor &amp; Adulatio</span>
+                            <h4 class="font-body font-bold text-lg text-ink mb-1">Fear &amp; Flattery</h4>
+                            <p class="text-sm text-inkSoft">Subjects erected divine statues to appease and flatter powerful rulers like King Ninus.</p>
+                        </div>
+                        <div class="p-4 border-r border-b border-ink">
+                            <span class="font-blackletter text-xl text-rubric block">III. Diligentia Artificum</span>
+                            <h4 class="font-body font-bold text-lg text-ink mb-1">Artistic Craftsmanship</h4>
+                            <p class="text-sm text-inkSoft">Lifelike statues (<em>artificum diligentia circa sculpturas</em>) deceived onlookers into venerating the sculpture itself.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER IV: NINEVEH WOODCUT                               -->
+        <!-- ========================================================= -->
+        <section id="chap-woodcut" class="chapter-panel hidden">
+            <div class="border-b-2 border-ink pb-3 mb-5 flex flex-wrap items-end justify-between gap-2">
+                <div>
+                    <span class="font-roman text-xs uppercase tracking-[0.2em] text-rubric font-bold block">¶ Art Deconstruction</span>
+                    <h2 class="font-roman text-2xl sm:text-3xl font-bold text-ink">Deconstructing the Woodcut of “Ninive”</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="openLightbox('mainpic.png', 'Foliū XX — Uncolored 1493 Impression (mainpic.png)')" class="px-3 py-1 bg-paperAlt text-ink font-roman text-xs uppercase tracking-wider font-bold border border-ink hover:bg-goldLight cursor-pointer">
+                        Zoom Uncolored Leaf ⤢
+                    </button>
+                    <button onclick="openLightbox('coloredpic.png', 'Foliū XX — Hand-Colored Impression (coloredpic.png)')" class="px-3 py-1 bg-ink text-paper font-roman text-xs uppercase tracking-wider font-bold border border-gold hover:bg-rubric cursor-pointer">
+                        Zoom Hand-Colored Leaf ⤢
+                    </button>
+                </div>
+            </div>
+
+            <div class="folio-border bg-paper">
+                <div class="bg-paperAlt px-4 py-2.5 border-b border-ink flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-roman text-xs font-bold uppercase text-ink">Impression:</span>
+                        <button onclick="setWoodcutStyle('uncolored')" id="btn-uncolored" class="px-2.5 py-1 font-roman text-xs uppercase font-bold bg-ink text-paper border border-ink cursor-pointer">
+                            1493 Uncolored (Osher)
+                        </button>
+                        <button onclick="setWoodcutStyle('colored')" id="btn-colored" class="px-2.5 py-1 font-roman text-xs uppercase font-semibold bg-paper text-ink border border-ink hover:bg-goldLight cursor-pointer">
+                            Hand-Colored (LOC)
+                        </button>
+                    </div>
+                    <span class="font-roman text-[11px] uppercase tracking-wider text-rubric font-bold">Select Pins I–V</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <div class="lg:col-span-7 p-4 border-b lg:border-b-0 lg:border-r border-ink bg-paperAlt/30">
+                        <div class="relative w-full border border-ink bg-paper overflow-hidden">
+                            <!-- Woodcut Schematic Drawing (Wolgemut & Pleydenwurff Style) -->
+                            <svg id="woodcut-svg" viewBox="0 0 800 470" class="w-full h-auto block">
+                                <defs>
+                                    <pattern id="woodcut-hatch" width="6" height="6" patternTransform="rotate(25 0 0)" patternUnits="userSpaceOnUse">
+                                        <line x1="0" y1="0" x2="0" y2="6" stroke="#1C1814" stroke-width="1.1"/>
+                                    </pattern>
+                                    <pattern id="woodcut-cross" width="7" height="7" patternUnits="userSpaceOnUse">
+                                        <line x1="0" y1="0" x2="7" y2="7" stroke="#1C1814" stroke-width="0.9"/>
+                                        <line x1="7" y1="0" x2="0" y2="7" stroke="#1C1814" stroke-width="0.9"/>
+                                    </pattern>
+                                </defs>
+
+                                <rect id="wc-sky" x="0" y="0" width="800" height="470" fill="#F4EDE1"/>
+                                <rect x="6" y="6" width="788" height="458" fill="none" stroke="#1C1814" stroke-width="3"/>
+
+                                <g id="wc-hill-left">
+                                    <path d="M12,260 Q140,145 310,235 L310,330 L12,330 Z" fill="#EAE0CE" stroke="#1C1814" stroke-width="2"/>
+                                    <path d="M25,245 Q130,165 275,235" fill="none" stroke="#1C1814" stroke-width="1.2" stroke-dasharray="6,4"/>
+                                    <path d="M40,210 L40,115 L95,115 L95,205 Z" fill="#F4EDE1" stroke="#1C1814" stroke-width="2"/>
+                                    <polygon points="35,115 67.5,72 100,115" fill="url(#woodcut-hatch)" stroke="#1C1814" stroke-width="2"/>
+                                    <rect x="95" y="135" width="75" height="80" fill="#F4EDE1" stroke="#1C1814" stroke-width="2"/>
+                                    <polygon points="90,135 132.5,95 175,135" fill="url(#woodcut-hatch)" stroke="#1C1814" stroke-width="2"/>
+                                    <rect x="170" y="100" width="48" height="115" fill="#F4EDE1" stroke="#1C1814" stroke-width="2"/>
+                                    <polygon points="166,100 194,55 222,100" fill="url(#woodcut-hatch)" stroke="#1C1814" stroke-width="2"/>
+                                    <path d="M22,260 Q110,210 215,240 L215,270 Q110,240 22,290 Z" fill="#EAE0CE" stroke="#1C1814" stroke-width="2"/>
+                                    <path d="M55,277 L55,258 A10,10 0 0,1 75,258 L75,271" fill="#1C1814"/>
+                                    <path d="M105,263 L105,244 A10,10 0 0,1 125,244 L125,259" fill="#1C1814"/>
+                                    <path d="M155,257 L155,238 A10,10 0 0,1 175,238 L175,256" fill="#1C1814"/>
+                                </g>
+
+                                <g id="wc-dome-right">
+                                    <rect x="575" y="95" width="58" height="190" fill="#F4EDE1" stroke="#1C1814" stroke-width="2"/>
+                                    <path d="M575,95 Q604,52 633,95 Z" fill="url(#woodcut-hatch)" stroke="#1C1814" stroke-width="2"/>
+                                    <rect x="593" y="112" width="22" height="32" rx="11" fill="#1C1814"/>
+                                    <rect x="615" y="185" width="145" height="125" fill="#F4EDE1" stroke="#1C1814" stroke-width="2"/>
+                                    <path d="M615,185 C615,112 760,112 760,185 Z" fill="url(#woodcut-hatch)" stroke="#1C1814" stroke-width="2.2"/>
+                                    <line x1="687" y1="130" x2="687" y2="185" stroke="#1C1814" stroke-width="1.5"/>
+                                    <line x1="650" y1="138" x2="642" y2="185" stroke="#1C1814" stroke-width="1.5"/>
+                                    <line x1="724" y1="138" x2="732" y2="185" stroke="#1C1814" stroke-width="1.5"/>
+                                    <circle cx="638" cy="204" r="5" fill="#1C1814"/>
+                                    <circle cx="662" cy="204" r="5" fill="#1C1814"/>
+                                    <circle cx="687" cy="204" r="5" fill="#1C1814"/>
+                                    <circle cx="712" cy="204" r="5" fill="#1C1814"/>
+                                    <circle cx="737" cy="204" r="5" fill="#1C1814"/>
+                                    <rect x="515" y="175" width="60" height="115" fill="#F4EDE1" stroke="#1C1814" stroke-width="2"/>
+                                    <path d="M510,175 L510,163 L522,163 L522,171 L534,171 L534,163 L546,163 L546,171 L558,171 L558,163 L570,163 L570,175 Z" fill="#1C1814"/>
+                                </g>
+
+                                <g id="wc-town-houses">
+                                    <polygon points="45,295 85,255 125,295" fill="url(#woodcut-hatch)" stroke="#1C1814" stroke-width="1.8"/>
+                                    <rect x="50" y="295" width="70" height="55" fill="#F4EDE1" stroke="#1C1814" stroke-width="1.8"/>
+                                    <polygon points="120,285 165,245 210,285" fill="url(#woodcut-hatch)" stroke="#1C1814" stroke-width="1.8"/>
+                                    <rect x="125" y="285" width="80" height="65" fill="#F4EDE1" stroke="#1C1814" stroke-width="1.8"/>
+                                    <polygon points="205,290 250,252 295,290" fill="url(#woodcut-hatch)" stroke="#1C1814" stroke-width="1.8"/>
+                                    <rect x="210" y="290" width="80" height="65" fill="#F4EDE1" stroke="#1C1814" stroke-width="1.8"/>
+                                    <polygon points="500,288 545,248 590,288" fill="url(#woodcut-hatch)" stroke="#1C1814" stroke-width="1.8"/>
+                                    <rect x="505" y="288" width="80" height="65" fill="#F4EDE1" stroke="#1C1814" stroke-width="1.8"/>
+                                    <polygon points="585,295 635,255 685,295" fill="url(#woodcut-hatch)" stroke="#1C1814" stroke-width="1.8"/>
+                                    <rect x="590" y="295" width="90" height="65" fill="#F4EDE1" stroke="#1C1814" stroke-width="1.8"/>
+                                    <polygon points="680,290 730,250 775,290" fill="url(#woodcut-hatch)" stroke="#1C1814" stroke-width="1.8"/>
+                                    <rect x="685" y="290" width="85" height="75" fill="#F4EDE1" stroke="#1C1814" stroke-width="1.8"/>
+                                </g>
+
+                                <g id="wc-gatehouse">
+                                    <rect x="285" y="215" width="46" height="165" fill="#F4EDE1" stroke="#1C1814" stroke-width="2.2"/>
+                                    <rect x="469" y="215" width="46" height="165" fill="#F4EDE1" stroke="#1C1814" stroke-width="2.2"/>
+                                    <rect x="331" y="185" width="138" height="190" fill="#F4EDE1" stroke="#1C1814" stroke-width="2.4"/>
+                                    <polygon points="325,185 400,145 475,185" fill="url(#woodcut-hatch)" stroke="#1C1814" stroke-width="2.2"/>
+                                    <rect x="358" y="198" width="24" height="26" fill="#1C1814"/>
+                                    <rect x="418" y="198" width="24" height="26" fill="#1C1814"/>
+                                    <path d="M372,375 L372,312 A28,28 0 0,1 428,312 L428,375 Z" fill="#1C1814"/>
+                                    <line x1="340" y1="315" x2="340" y2="375" stroke="#1C1814" stroke-width="5"/>
+                                    <line x1="295" y1="355" x2="435" y2="288" stroke="#1C1814" stroke-width="5"/>
+                                    <rect x="288" y="348" width="22" height="12" transform="rotate(-25 288 348)" fill="#1C1814"/>
+                                </g>
+
+                                <g id="wc-ninus-statue">
+                                    <rect x="382" y="128" width="36" height="18" fill="#EAE0CE" stroke="#1C1814" stroke-width="2"/>
+                                    <path d="M388,128 L385,78 L415,78 L412,128 Z" fill="#F4EDE1" stroke="#1C1814" stroke-width="2"/>
+                                    <line x1="394" y1="82" x2="392" y2="126" stroke="#1C1814" stroke-width="1.3"/>
+                                    <line x1="405" y1="82" x2="407" y2="126" stroke="#1C1814" stroke-width="1.3"/>
+                                    <circle cx="400" cy="64" r="11" fill="#F4EDE1" stroke="#1C1814" stroke-width="2"/>
+                                    <polygon points="389,56 393,44 400,52 407,44 411,56" fill="#8E241E" stroke="#1C1814" stroke-width="1.5"/>
+                                    <line x1="373" y1="112" x2="373" y2="42" stroke="#1C1814" stroke-width="2.5"/>
+                                    <circle cx="373" cy="40" r="5" fill="#8E241E" stroke="#1C1814" stroke-width="1.5"/>
+                                    <circle cx="418" cy="92" r="7" fill="#EAE0CE" stroke="#1C1814" stroke-width="1.8"/>
+                                </g>
+
+                                <g id="wc-walls">
+                                    <path d="M12,285 Q130,365 285,365 L285,435 Q130,435 12,355 Z" fill="url(#woodcut-cross)" stroke="#1C1814" stroke-width="2.4"/>
+                                    <path d="M515,365 Q660,365 788,345 L788,435 Q660,445 515,435 Z" fill="url(#woodcut-cross)" stroke="#1C1814" stroke-width="2.4"/>
+                                    <rect x="115" y="340" width="54" height="118" fill="#F4EDE1" stroke="#1C1814" stroke-width="2.4"/>
+                                    <path d="M110,340 L110,328 L124,328 L124,336 L136,336 L136,328 L148,328 L148,336 L160,336 L160,328 L174,328 L174,340 Z" fill="#1C1814"/>
+                                    <rect x="615" y="345" width="54" height="115" fill="#F4EDE1" stroke="#1C1814" stroke-width="2.4"/>
+                                    <path d="M610,345 L610,333 L624,333 L624,341 L636,341 L636,333 L648,333 L648,341 L660,341 L660,333 L674,333 L674,345 Z" fill="#1C1814"/>
+                                    <path d="M372,375 C365,405 330,425 320,464 L495,464 C470,425 435,405 428,375 Z" fill="#EAE0CE" stroke="#1C1814" stroke-width="2"/>
+                                    <ellipse cx="385" cy="415" rx="7" ry="5" fill="#F4EDE1" stroke="#1C1814" stroke-width="1.6"/>
+                                    <ellipse cx="425" cy="442" rx="11" ry="7" fill="#F4EDE1" stroke="#1C1814" stroke-width="1.6"/>
+                                    <g stroke="#1C1814" stroke-width="3">
+                                        <line x1="185" y1="464" x2="185" y2="405"/>
+                                        <line x1="235" y1="464" x2="235" y2="412"/>
+                                        <line x1="285" y1="464" x2="285" y2="418"/>
+                                        <line x1="175" y1="415" x2="298" y2="424"/>
+                                        <line x1="175" y1="440" x2="298" y2="448"/>
+                                    </g>
+                                </g>
+
+                                <text x="485" y="72" font-family="Cinzel, Georgia, serif" font-size="30" font-weight="bold" letter-spacing="4" fill="#1C1814">NINIVE</text>
+                            </svg>
+
+                            <button onclick="selectHotspot(1)" id="hs-1" style="top: 18%; left: 50%;" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 bg-rubric text-paper font-roman text-xs font-bold border border-ink cursor-pointer">I</button>
+                            <button onclick="selectHotspot(2)" id="hs-2" style="top: 26%; left: 17%;" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 bg-ink text-paper font-roman text-xs font-bold border border-gold cursor-pointer">II</button>
+                            <button onclick="selectHotspot(3)" id="hs-3" style="top: 32%; left: 84%;" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 bg-ink text-paper font-roman text-xs font-bold border border-gold cursor-pointer">III</button>
+                            <button onclick="selectHotspot(4)" id="hs-4" style="top: 67%; left: 48%;" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 bg-ink text-paper font-roman text-xs font-bold border border-gold cursor-pointer">IV</button>
+                            <button onclick="selectHotspot(5)" id="hs-5" style="top: 82%; left: 18%;" class="absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 bg-ink text-paper font-roman text-xs font-bold border border-gold cursor-pointer">V</button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 p-4 flex flex-col justify-between bg-paper">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-rule pb-1 mb-2">
+                                <span id="hs-badge" class="font-roman text-xs font-bold uppercase text-rubric">¶ NOTA I / V</span>
+                                <span id="hs-category" class="font-body italic text-xs text-gold font-semibold">Iconographic Irony</span>
+                            </div>
+                            <h3 id="hs-title" class="font-body text-xl font-bold text-ink mb-1.5">Statue of King Ninus Atop the Gate</h3>
+                            <p id="hs-desc" class="font-body text-sm sm:text-base text-inkSoft leading-snug mb-3">
+                                A crowned statue with scepter honors King Ninus, founder of Nineveh. Placed directly above Schedel’s text condemning idolatry, it creates a deliberate visual irony between royal monuments and pagan worship.
+                            </p>
+
+                            <div class="space-y-2 pt-2 border-t border-rule">
+                                <div class="p-2.5 bg-goldLight/45 border border-gold">
+                                    <span class="font-roman text-[10px] font-bold text-rubric uppercase block">1493 Visual Shorthand</span>
+                                    <p id="hs-1493" class="text-sm text-ink leading-snug">A European king in royal robes—signaling “ancient royal capital” to 15th-century readers.</p>
+                                </div>
+                                <div class="p-2.5 bg-paperAlt/50 border border-rule">
+                                    <span class="font-roman text-[10px] font-bold text-ink uppercase block">Ancient Assyria (Buried in 1493)</span>
+                                    <p id="hs-ancient" class="text-sm text-inkSoft leading-snug">Neo-Assyrian <em>lamassu</em> (winged bulls) and mud-brick reliefs—completely unknown to Renaissance Europe.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-3 mt-3 border-t border-ink">
+                            <button onclick="stepHotspot(-1)" class="px-2.5 py-1 font-roman text-xs uppercase font-bold bg-paperAlt text-ink border border-ink hover:bg-ink hover:text-paper cursor-pointer">← Prior</button>
+                            <div class="flex space-x-1">
+                                <button onclick="selectHotspot(1)" class="px-2 py-0.5 font-roman text-xs font-bold bg-rubric text-paper border border-ink cursor-pointer" id="dot-1">I</button>
+                                <button onclick="selectHotspot(2)" class="px-2 py-0.5 font-roman text-xs font-bold bg-paperAlt text-ink border border-rule cursor-pointer" id="dot-2">II</button>
+                                <button onclick="selectHotspot(3)" class="px-2 py-0.5 font-roman text-xs font-bold bg-paperAlt text-ink border border-rule cursor-pointer" id="dot-3">III</button>
+                                <button onclick="selectHotspot(4)" class="px-2 py-0.5 font-roman text-xs font-bold bg-paperAlt text-ink border border-rule cursor-pointer" id="dot-4">IV</button>
+                                <button onclick="selectHotspot(5)" class="px-2 py-0.5 font-roman text-xs font-bold bg-paperAlt text-ink border border-rule cursor-pointer" id="dot-5">V</button>
+                            </div>
+                            <button onclick="stepHotspot(1)" class="px-2.5 py-1 font-roman text-xs uppercase font-bold bg-ink text-paper border border-ink hover:bg-rubric cursor-pointer">Next →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER V: PRINTSHOP, ANNOTATED BIBLIOGRAPHY & CREDITS    -->
+        <!-- ========================================================= -->
+        <section id="chap-sources" class="chapter-panel hidden">
+            <!-- Makers -->
+            <div class="mb-7">
+                <h2 class="font-roman text-xl font-bold text-ink border-b-2 border-ink pb-1.5 mb-3">
+                    ¶ Makers of the 1493 Nuremberg Leaf
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 border border-ink bg-paper divide-y md:divide-y-0 md:divide-x divide-ink">
+                    <div class="p-3.5">
+                        <span class="font-roman text-[10px] font-bold uppercase text-rubric">Author (1440–1514)</span>
+                        <h3 class="font-body text-lg font-bold text-ink">Hartmann Schedel</h3>
+                        <p class="text-sm text-inkSoft mt-1">Nuremberg physician trained in Padua under Italian humanists; compiled classical and biblical history into Latin prose.</p>
+                    </div>
+                    <div class="p-3.5">
+                        <span class="font-roman text-[10px] font-bold uppercase text-rubric">Illustrators (1434–1519 / 1460–1494)</span>
+                        <h3 class="font-body text-lg font-bold text-ink">Wolgemut &amp; Pleydenwurff</h3>
+                        <p class="text-sm text-inkSoft mt-1">Led the Nuremberg workshop of artists and block-cutters (<em>Formschneider</em>) who designed and carved over 600 woodblocks.</p>
+                    </div>
+                    <div class="p-3.5">
+                        <span class="font-roman text-[10px] font-bold uppercase text-rubric">Publisher (1440–1513)</span>
+                        <h3 class="font-body text-lg font-bold text-ink">Anton Koberger</h3>
+                        <p class="text-sm text-inkSoft mt-1">Operated Europe’s largest printing house in Nuremberg; financed, typeset, and printed the 1493 <em>Liber Chronicarum</em>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Annotated Bibliography -->
+            <div class="mb-7">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b-2 border-ink pb-2 mb-4">
+                    <h2 class="font-roman text-xl font-bold text-ink">¶ Annotated Bibliography</h2>
+                    <div class="flex gap-2">
+                        <input type="text" id="bib-search" onkeyup="filterBibliography()" placeholder="Search author or keyword..." class="px-2.5 py-1 bg-paper border border-ink text-sm text-ink focus:outline-none">
+                        <select id="bib-filter" onchange="filterBibliography()" class="px-2.5 py-1 bg-paper border border-ink font-roman text-xs uppercase font-semibold text-ink focus:outline-none">
+                            <option value="all">All (6)</option>
+                            <option value="primary">Primary (1)</option>
+                            <option value="art">Art &amp; Print (2)</option>
+                            <option value="biography">Biography (3)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="bib-list" class="space-y-3.5">
+                    <div class="bib-item bg-paper p-4 border border-ink" data-category="biography">
+                        <p class="hanging-indent text-base sm:text-lg text-ink mb-1.5">
+                            Encyclopædia Britannica. “Michael Wolgemut.” <em>Britannica Academic</em>.
+                        </p>
+                        <p class="pl-4 border-l-2 border-gold text-sm text-inkSoft">
+                            Biographical overview of Michael Wolgemut as a leading German painter and woodcutter in Nuremberg; establishes the workshop credentials behind the Foliū XX woodcut.
+                        </p>
+                    </div>
+
+                    <div class="bib-item bg-paper p-4 border border-ink" data-category="art">
+                        <p class="hanging-indent text-base sm:text-lg text-ink mb-1.5">
+                            Landau, David, and Peter Parshall. <em>The Renaissance Print: 1470–1550</em>. Yale University Press, 1996.
+                        </p>
+                        <p class="pl-4 border-l-2 border-gold text-sm text-inkSoft">
+                            Art-historical study of Northern and Southern European printmaking; explains why Renaissance artists unfamiliar with ancient Middle Eastern mud-brick ruins substituted familiar Gothic spires and castle walls.
+                        </p>
+                    </div>
+
+                    <div class="bib-item bg-paper p-4 border border-ink" data-category="biography">
+                        <p class="hanging-indent text-base sm:text-lg text-ink mb-1.5">
+                            Leeds University Library Special Collections. “Hartmann Schedel (1440–1514).” <em>Special Collections Online</em>.
+                        </p>
+                        <p class="pl-4 border-l-2 border-gold text-sm text-inkSoft">
+                            Archival profile of Schedel’s university studies in Leipzig and Padua and his personal library; illuminates the Italian humanist education that shaped his Latin compilation on Foliū XX.
+                        </p>
+                    </div>
+
+                    <div class="bib-item bg-paper p-4 border border-ink" data-category="biography">
+                        <p class="hanging-indent text-base sm:text-lg text-ink mb-1.5">
+                            Museo Thyssen-Bornemisza. “Wolgemut, Michael.” <em>Collection Artists</em>.
+                        </p>
+                        <p class="pl-4 border-l-2 border-gold text-sm text-inkSoft">
+                            Curatorial summary of Wolgemut’s style and cooperative Nuremberg studio practices, showing how he transitioned from altarpiece painting to commercial woodcut illustration.
+                        </p>
+                    </div>
+
+                    <div class="bib-item bg-goldLight/35 p-4 border-2 border-gold" data-category="primary">
+                        <div class="flex flex-col sm:flex-row gap-3.5 items-start">
+                            <div class="shrink-0 flex gap-2">
+                                <button onclick="openLightbox('mainpic.png', 'Primary Source: Foliū XX — Uncolored 1493 Leaf (mainpic.png)')" class="w-20 border border-ink bg-paper p-1 cursor-zoom-in">
+                                    <img src="mainpic.png" alt="Folio XX Uncolored Thumbnail" class="w-full h-auto block" onerror="handleFolioImgError(this, 'mainpic.png')">
+                                    <span class="block text-center font-roman text-[8px] uppercase text-ink font-bold mt-0.5">Uncolored ⤢</span>
+                                </button>
+                                <button onclick="openLightbox('coloredpic.png', 'Primary Source: Foliū XX — Hand-Colored Leaf (coloredpic.png)')" class="w-20 border border-rubric bg-paper p-1 cursor-zoom-in">
+                                    <img src="coloredpic.png" alt="Folio XX Colored Thumbnail" class="w-full h-auto block" onerror="handleFolioImgError(this, 'coloredpic.png')">
+                                    <span class="block text-center font-roman text-[8px] uppercase text-rubric font-bold mt-0.5">Colored ⤢</span>
+                                </button>
+                            </div>
+                            <div class="flex-1">
+                                <p class="hanging-indent text-base sm:text-lg text-ink mb-1.5">
+                                    Schedel, Hartmann. <em>Liber Chronicarum [Nuremberg Chronicle]</em>. Printed by Anton Koberger, Nuremberg, 1493. Folio XX. Digitized uncolored copy hosted by the Osher Map Library and Smith Center for Cartographic Education, University of Southern Maine, <a href="https://oshermaps.org/browse-maps?id=141351" target="_blank" rel="noopener noreferrer" class="text-rubric underline">https://oshermaps.org/browse-maps?id=141351</a>; hand-colored impression hosted by the Library of Congress (World Digital Library), <a href="https://www.loc.gov/resource/gdcwdl.wdl_04108/?sp=109&r=-0.169,0.65,1.224,0.68,0" target="_blank" rel="noopener noreferrer" class="text-rubric underline">https://www.loc.gov/resource/gdcwdl.wdl_04108/?sp=109</a>.
+                                </p>
+                                <p class="pl-4 border-l-2 border-rubric text-sm text-inkSoft">
+                                    Primary 1493 leaf from <em>Secunda etas mundi</em> containing the Latin text on nobility, Nineveh, Jonah, and idolatry alongside the <em>NINIVE</em> woodcut. The original uncolored scan (<em>mainpic.png</em>) was obtained from the Osher Map Library, University of Southern Maine, and the hand-colored impression (<em>coloredpic.png</em>) was obtained from the Library of Congress.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bib-item bg-paper p-4 border border-ink" data-category="art">
+                        <p class="hanging-indent text-base sm:text-lg text-ink mb-1.5">
+                            Wilson, Adrian. <em>The Making of the Nuremberg Chronicle</em>. Philip Wilson Publishers, 1976.
+                        </p>
+                        <p class="pl-4 border-l-2 border-gold text-sm text-inkSoft">
+                            Technical study of how Koberger funded and printed the 1493 edition and how Wolgemut and Pleydenwurff’s workshop carved and fitted over 600 woodblocks into columns of type.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- CHAPTER VI: QUICK SUMMARY                                 -->
+        <!-- ========================================================= -->
+        <section id="chap-summary" class="chapter-panel hidden">
+            <div class="border-b-2 border-ink pb-4 mb-6 text-center">
+                <span class="font-roman text-xs uppercase tracking-[0.22em] text-rubric font-bold block mb-1">
+                    ¶ Compendium • The Whole Project at a Glance
+                </span>
+                <h2 class="font-roman text-2xl sm:text-3xl font-bold text-ink">
+                    Executive Summary: Foliū XX in Two Minutes
+                </h2>
+                <p class="font-body italic text-base sm:text-lg text-inkSoft mt-1">
+                    Everything you need to know about the 1493 leaf, its three lessons, and why Nineveh looks like a German castle town.
+                </p>
+            </div>
+
+            <!-- The Core Takeaway -->
+            <div class="gold-border bg-goldLight/45 p-4 sm:p-5 mb-6">
+                <span class="font-roman text-[11px] uppercase tracking-widest text-rubric font-bold block mb-1">
+                    ¶ The Big Picture
+                </span>
+                <p class="font-body text-base sm:text-lg text-ink leading-relaxed">
+                    Instead of viewing the 1493 <em>Nuremberg Chronicle</em> as a dry encyclopedia, zooming in on <strong>Foliū XX</strong> (part of the “Second Age of the World” right after Noah’s Flood) shows how 15th-century scholars and printers turned a single sheet of paper into a moral and historical lesson. By packing social class, biblical prophecy, pagan sin, and a medievalized cityscape onto one page, Hartmann Schedel and his illustrators taught Latin readers how power, pride, and faith operate across history.
+                </p>
+            </div>
+
+            <!-- The 3 Lessons Breakdown -->
+            <div class="mb-6">
+                <h3 class="font-roman text-sm uppercase tracking-wider font-bold text-ink border-b-2 border-ink pb-1.5 mb-3">
+                    ¶ What Are the Three Lessons on Foliū XX?
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 border border-ink bg-paper divide-y md:divide-y-0 md:divide-x divide-ink">
+                    <div class="p-4">
+                        <span class="font-roman text-[11px] font-bold uppercase text-rubric block">Lesson 1 • Social Class &amp; Power</span>
+                        <h4 class="font-body text-xl font-bold text-ink mt-0.5 mb-2">Origins of Nobility</h4>
+                        <p class="text-sm sm:text-base text-inkSoft leading-snug mb-2">
+                            Schedel explains that noble families began in five ways: <strong>necessity</strong> (keeping order), <strong>civic peace</strong> (guiding commoners), <strong>bravery</strong> in war, <strong>wealth</strong> during famines, and <strong>divine choice or tyranny</strong>.
+                        </p>
+                        <p class="text-xs sm:text-sm text-ink bg-paperAlt/60 p-2 border-l-2 border-gold">
+                            <strong>The Warning:</strong> True nobility means being “notable in virtues.” Pride and tyranny always cause rulers—both pagan and Christian—to fall.
+                        </p>
+                    </div>
+
+                    <div class="p-4">
+                        <span class="font-roman text-[11px] font-bold uppercase text-rubric block">Lesson 2 • Empire vs. Prophecy</span>
+                        <h4 class="font-body text-xl font-bold text-ink mt-0.5 mb-2">King Ninus &amp; Jonah</h4>
+                        <p class="text-sm sm:text-base text-inkSoft leading-snug mb-2">
+                            King Ninus founded the massive Assyrian capital of <strong>Nineveh</strong> (“a three days’ journey”) and conquered the East, defeating King Zoroaster before dying and leaving the throne to young Ninyas and Semiramis.
+                        </p>
+                        <p class="text-xs sm:text-sm text-ink bg-paperAlt/60 p-2 border-l-2 border-gold">
+                            <strong>The Warning:</strong> God sent <strong>Jonah</strong> to warn Nineveh. Fearing God would forgive the city, Jonah fled by ship and was swallowed by a whale—showing divine mercy overrides human empire.
+                        </p>
+                    </div>
+
+                    <div class="p-4">
+                        <span class="font-roman text-[11px] font-bold uppercase text-rubric block">Lesson 3 • Spiritual Sin</span>
+                        <h4 class="font-body text-xl font-bold text-ink mt-0.5 mb-2">Origins of Idolatry</h4>
+                        <p class="text-sm sm:text-base text-inkSoft leading-snug mb-2">
+                            Printed directly beneath the woodcut, Schedel calls idolatry <em>“the beginning of all wickedness,”</em> tracing it to three human impulses: <strong>affection</strong> for dead loved ones, <strong>fear and flattery</strong> of kings, and <strong>lifelike sculpture</strong>.
+                        </p>
+                        <p class="text-xs sm:text-sm text-ink bg-paperAlt/60 p-2 border-l-2 border-gold">
+                            <strong>The Warning:</strong> Placing this text directly under the statue of King Ninus atop Nineveh’s gate warns readers how royal monuments turn into false gods.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why the Woodcut Looks Like That -->
+            <div class="folio-border bg-paper p-5 mb-6">
+                <h3 class="font-roman text-sm uppercase tracking-wider font-bold text-rubric border-b border-rule pb-1.5 mb-3">
+                    ¶ Why Does Ancient Nineveh Look Like a Medieval European Town?
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base leading-relaxed">
+                    <div class="space-y-2">
+                        <p>
+                            <strong class="text-ink">1. The Ruins Were Buried in 1493:</strong> When Michael Wolgemut and Wilhelm Pleydenwurff carved the woodblock in Nuremberg, the real ruins of ancient Nineveh (across the Tigris River from modern Mosul, Iraq) were completely buried underground. Europeans had never seen Assyrian mud-brick palaces, ziggurats, or winged bull statues.
+                        </p>
+                        <p>
+                            <strong class="text-ink">2. Drawing What They Knew:</strong> As art historians David Landau and Peter Parshall explain, Renaissance printmakers relied on their everyday German surroundings—steep Gothic towers, stone curtain walls, drawbridges, and timber-framed houses.
+                        </p>
+                    </div>
+                    <div class="space-y-2">
+                        <p>
+                            <strong class="text-ink">3. Visual Shorthand for Readers:</strong> The woodcut was never meant to be an archaeological photograph. Instead, a heavily fortified European city crowned by a statue of King Ninus acted as instant visual shorthand telling 1493 readers: <em>“This is a grand, royal ancient capital.”</em>
+                        </p>
+                        <p>
+                            <strong class="text-ink">4. Workshop Efficiency:</strong> Publisher Anton Koberger’s shop produced over 600 woodblocks in just a few years, frequently reusing familiar European architectural templates to keep the massive book affordable and recognizable.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Jump Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button onclick="switchChapter('leaf')" class="px-4 py-2 bg-ink text-paper font-roman text-xs uppercase tracking-wider font-bold border border-gold hover:bg-rubric cursor-pointer">
+                    Explore the Interactive Leaf →
+                </button>
+                <button onclick="switchChapter('woodcut')" class="px-4 py-2 bg-paperAlt text-ink font-roman text-xs uppercase tracking-wider font-bold border border-ink hover:bg-goldLight cursor-pointer">
+                    Inspect Woodcut Hotspots →
+                </button>
+                <button onclick="switchChapter('sources')" class="px-4 py-2 bg-paperAlt text-ink font-roman text-xs uppercase tracking-wider font-bold border border-ink hover:bg-goldLight cursor-pointer">
+                    View Annotated Bibliography →
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FULLSCREEN ZOOM LIGHTBOX MODAL -->
+    <div id="image-lightbox" class="hidden fixed inset-0 z-50 bg-ink/95 flex flex-col">
+        <div class="bg-paper border-b-2 border-gold px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <span id="lightbox-caption" class="font-roman text-xs sm:text-sm font-bold uppercase tracking-wider text-ink">
+                Foliū XX — Liber Chronicarum (1493)
+            </span>
+            <div class="flex items-center gap-1.5">
+                <button onclick="adjustZoom(-0.35)" class="px-2.5 py-1 bg-paperAlt border border-ink font-roman text-xs font-bold text-ink hover:bg-goldLight cursor-pointer">− Zoom Out</button>
+                <span id="zoom-level-label" class="px-2 font-roman text-xs font-bold text-ink">100%</span>
+                <button onclick="adjustZoom(0.35)" class="px-2.5 py-1 bg-paperAlt border border-ink font-roman text-xs font-bold text-ink hover:bg-goldLight cursor-pointer">+ Zoom In</button>
+                <button onclick="resetZoom()" class="px-2.5 py-1 bg-paperAlt border border-ink font-roman text-xs font-bold text-ink hover:bg-goldLight cursor-pointer">Reset</button>
+                <button onclick="closeLightbox()" class="ml-2 px-3 py-1 bg-rubric text-paper border border-ink font-roman text-xs font-bold uppercase cursor-pointer">✕ Close</button>
+            </div>
+        </div>
+        <div id="lightbox-stage" class="flex-1 overflow-auto flex items-center justify-center p-4" onclick="if(event.target===this) closeLightbox()">
+            <img id="lightbox-img" src="mainpic.png" alt="Zoomed Foliū XX" class="max-h-[85vh] w-auto border-2 border-gold shadow-2xl transition-transform duration-150 origin-center" onerror="handleFolioImgError(this, 'Foliū XX Full Leaf')">
+        </div>
+        <div class="bg-ink text-paperAlt text-center py-1.5 font-body italic text-xs border-t border-gold/40">
+            Use the + / − buttons or your mouse wheel to zoom in on Latin typography and woodcut details. Press ESC to close.
+        </div>
+    </div>
+
+    <!-- FOOTER WITH GOOGLE TRANSLATE CITATION -->
+    <footer class="bg-ink text-paper py-5 border-t-2 border-gold mt-auto">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+            <div>
+                <span class="font-blackletter text-lg text-amber-300">Explicit Foliū XX • Liber Chronicarum (1493)</span>
+                <p class="text-xs text-paperAlt">
+                    Ahmed Ali • Prof. Peters • Nov. 15, 2026 &nbsp;|&nbsp; Multilingual translation provided via Google Translate.
+                </p>
+            </div>
+            <button onclick="switchChapter('sources')" class="font-roman text-[11px] uppercase tracking-wider text-amber-300 underline hover:text-paper cursor-pointer">
+                Sources &amp; Translation Credits
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        // Leaf Edition Switcher (Uncolored vs. Hand-Colored)
+        let currentLeafImg = 'mainpic.png';
+        let currentLeafCaption = 'Foliū XX — Uncolored 1493 Leaf (Osher Map Library)';
+
+        function setLeafEdition(edition) {
+            const img = document.getElementById('folio-leaf-img');
+            const btnUncolored = document.getElementById('leaf-ed-uncolored');
+            const btnColored = document.getElementById('leaf-ed-colored');
+            const captionEl = document.getElementById('folio-source-caption');
+
+            if (edition === 'colored') {
+                currentLeafImg = 'coloredpic.png';
+                currentLeafCaption = 'Foliū XX — Hand-Colored Copy (Library of Congress)';
+                img.src = 'coloredpic.png';
+                if (captionEl) {
+                    captionEl.innerHTML = 'Hand-colored impression of Foliū XX (<em>coloredpic.png</em>) courtesy of the <a href="https://www.loc.gov/resource/gdcwdl.wdl_04108/?sp=109&r=-0.169,0.65,1.224,0.68,0" target="_blank" rel="noopener noreferrer" class="text-rubric underline font-bold">Library of Congress</a>.';
+                }
+                btnColored.className = 'px-2.5 py-1 font-roman text-xs uppercase font-bold bg-rubric text-paper cursor-pointer';
+                btnUncolored.className = 'px-2.5 py-1 font-roman text-xs uppercase font-semibold text-ink hover:bg-goldLight cursor-pointer';
+            } else {
+                currentLeafImg = 'mainpic.png';
+                currentLeafCaption = 'Foliū XX — Uncolored 1493 Leaf (Osher Map Library)';
+                img.src = 'mainpic.png';
+                if (captionEl) {
+                    captionEl.innerHTML = 'Original uncolored 1493 leaf courtesy of the <strong>Osher Map Library</strong>, University of Southern Maine.';
+                }
+                btnUncolored.className = 'px-2.5 py-1 font-roman text-xs uppercase font-bold bg-ink text-paper cursor-pointer';
+                btnColored.className = 'px-2.5 py-1 font-roman text-xs uppercase font-semibold text-ink hover:bg-goldLight cursor-pointer';
+            }
+        }
+
+        // Chapter Navigation
+        function switchChapter(chapKey) {
+            ['prospectus', 'leaf', 'lessons', 'woodcut', 'sources', 'summary'].forEach(key => {
+                const panel = document.getElementById('chap-' + key);
+                const btn = document.getElementById('chap-btn-' + key);
+                if (key === chapKey) {
+                    panel.classList.remove('hidden');
+                    btn.className = 'chap-tab px-3 py-1.5 font-roman text-xs uppercase tracking-wider font-bold bg-ink text-paper border-t border-l border-r border-ink cursor-pointer';
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = 'chap-tab px-3 py-1.5 font-roman text-xs uppercase tracking-wider font-semibold bg-paperAlt text-ink border-t border-l border-r border-rule hover:bg-goldLight cursor-pointer';
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Lightbox Pop-Up & Zoom Controls
+        let currentZoom = 1;
+
+        function openLightbox(src, caption) {
+            const modal = document.getElementById('image-lightbox');
+            const img = document.getElementById('lightbox-img');
+            document.getElementById('lightbox-caption').textContent = caption || 'Foliū XX — Liber Chronicarum (1493)';
+            img.src = src;
+            currentZoom = 1;
+            applyZoom();
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('image-lightbox').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function adjustZoom(delta) {
+            currentZoom = Math.min(3.5, Math.max(0.75, +(currentZoom + delta).toFixed(2)));
+            applyZoom();
+        }
+
+        function resetZoom() {
+            currentZoom = 1;
+            applyZoom();
+        }
+
+        function applyZoom() {
+            const img = document.getElementById('lightbox-img');
+            img.style.transform = `scale(${currentZoom})`;
+            document.getElementById('zoom-level-label').textContent = Math.round(currentZoom * 100) + '%';
+        }
+
+        document.getElementById('lightbox-stage').addEventListener('wheel', function(e) {
+            e.preventDefault();
+            adjustZoom(e.deltaY < 0 ? 0.2 : -0.2);
+        }, { passive: false });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Interactive Broadsheet Texts
+        const folioZones = {
+            text1: {
+                badge: '¶ TEXT I • UPPER LEFT COLUMN',
+                title: 'Origins of Nobility: Necessity, Peace, Bravery & Wealth',
+                latin: `Nobilitas circa hec tempa fert introducta. Et nota q pluribus de causis nobilitas instituta fuit. Prima fuit necessitas crescente enim humano genere: cum homines ad malum proni essent, oportuit prohibere insultus pravorum adversus bonos, ideo eligebatur aliquis vir bonus iustior ceteris atque prudentior, qui communitati presideret: virtuosos promoveret, mediocres defenderet: malos coerceret. Hinc dictus est nobilis quasi pre aliis in virtutibus notabilis.\n\nUnde Hiero.: Nihil aliud video in nobilitate appetendum, nisi quod nobiles quadam necessitate constringantur: ne ab antiquorum probitate degenerent. Secunda causa fuit discordia plebium... Tercia causa processit ex fortitudine aliqua singulari... Quarta causa ex abundantia divitiarum sumitur. Aliquando enim popu-`,
+                english: `Nobility was introduced around these times for several reasons.\n\n1. Necessity: As humans grew prone to evil, a just and prudent man was chosen to promote the virtuous, defend the middle class, and restrain the wicked—called "noble" (nobilis) as if "notable" (notabilis) in virtues. St. Jerome notes nobles must not degenerate from ancestral probity.\n2. Discord among commoners: Dull-witted commoners needed noble rulers to preserve civic peace.\n3. Singular bravery: Heroes who freed the fatherland from enemy raids won perpetual nobility.\n4. Abundance of riches: Sometimes starving people—`,
+                analysis: `Schedel opens Foliū XX with a moral theory of social class: true nobility ("notabilis in virtutibus") rests on civic duty and virtue, not mere bloodline.`
+            },
+            text2: {
+                badge: '¶ TEXT II • UPPER RIGHT COLUMN',
+                title: 'Famine Bargains, Divine Choice & The Fall of Tyrants',
+                latin: `-lares nimia penuria victualium attenuati tradiderunt se & sua alicui diviti ut hoc pacto malum inopie temperarent: et ei deinceps velut nobilem et dominum recognoscerent. Inveniuntur etiam quedam nobilitates per divinum oraculum institute licet pauce. Quorum alique permanserunt: ut in David: alique cito defecerunt ut Saul & Jeroboam... plurime quoque legitur nobilitates per violentiam et tyrannidem introducte... Sedes ducum superborum destruxit dominus & sedere fecit mites pro eis.`,
+                english: `—weakened by severe lack of food, surrendered themselves and their property to a rich lord to survive.\n\n5. Divine oracle or tyranny: A few dynasties were chosen by God—David endured, while Saul and Jeroboam quickly failed. Many others arose through violence and tyranny.\n\nAs Ecclesiasticus 10 warns: "God hath overturned the thrones of proud princes, and hath set up the meek in their stead." Because power hides grave spiritual danger, many saints fled high office.`,
+                analysis: `Citing Ecclesiasticus 10 and King David, Schedel warns both pagan and Christian rulers that pride ("superbia") and tyranny inevitably destroy noble houses.`
+            },
+            text3: {
+                badge: '¶ TEXT III • MIDDLE SPAN',
+                title: 'King Ninus of Assyria, Nineveh & Prophet Jonah',
+                latin: `Niniuem sive Ninin trium dierum itinere civitatem grandem condidit Ninus rex assiriorum patre eius Belo morte sublato & regni caput constituit... Postremo illi bellum cum Zoroaste rege Bactrianorum fuit, qui primus artes magicas invenisse & siderum motus diligentissime spectasse... Ad hanc magnam civitatem missus fuit Jonas propheta... Is cum videret peccatores civitatis Niniue dei misericordia sua prophetia consecutores... in mare demersus a ceto deglutitus est.`,
+                english: `King Ninus of Assyria founded Nineveh, a vast city of three days' journey, and conquered the East up to Libya. In his final war, he killed King Zoroaster of Bactria (inventor of magic and astrology) and died himself, leaving the empire to young Ninyas and Queen Semiramis.\n\nTo this great city God sent the prophet Jonah. Fearing Nineveh's sinners would repent and receive God's mercy—making his doom prophecy look false—Jonah fled by sea, was cast overboard, and was swallowed by a whale.`,
+                analysis: `Schedel blends classical Assyrian conquest directly into the biblical Book of Jonah without a paragraph break, subordinating pagan empire to divine mercy.`
+            },
+            woodcut: {
+                badge: '¶ WOODCUT ENGRAVING • NINIVE',
+                title: 'Medieval European Town Representing Ancient Assyria',
+                latin: `[Inscriptio]: NINIVE\n[Artifices]: Michael Wolgemut & Wilhelm Pleydenwurff, Nuremberg, 1493.`,
+                english: `[Caption]: NINEVEH\n[Visuals]: A walled German hillside town with Gothic towers, timber-framed houses, a drawbridge, and a statue of King Ninus above the main gate.`,
+                analysis: `With ancient Nineveh buried in 1493, Nuremberg artists drew familiar local fortifications as visual shorthand for "a grand, fortified ancient capital."`
+            },
+            text4: {
+                badge: '¶ TEXT IV • SUB-WOODCUT CAPTION',
+                title: 'The Execrable Crime of Idolatry (Three Causes)',
+                latin: `Idolatrie scelus execrandum quod fuit omnis mali principium his temporibus initium sumpsit. Tribus maxime de causis, ut ex veterum monumentis colligere possumus homines ad ydolorum cultum allecti affectione, timore, adulatione & artificum diligentia circa sculpturas.`,
+                english: `The execrable crime of idolatry—the beginning of all wickedness—began in these times. Ancient monuments show humans were lured into idol worship for three main reasons: affection (grief for loved ones), fear and flattery toward rulers, and the seductive skill of sculptors.`,
+                analysis: `Printed right under the statue of King Ninus atop Nineveh's gate, this caption links royal statues directly to the birth of pagan idol worship.`
+            }
+        };
+
+        function selectZone(zoneKey) {
+            document.querySelectorAll('.folio-overlay').forEach(btn => {
+                btn.classList.remove('border-2', 'border-rubric', 'bg-rubric/20');
+                btn.classList.add('border', 'border-gold', 'bg-amber-300/15');
+                const badge = btn.querySelector('span');
+                if (badge) { badge.classList.remove('bg-rubric'); badge.classList.add('bg-ink'); }
+            });
+
+            const activeBtn = document.getElementById('zone-btn-' + zoneKey);
+            if (activeBtn) {
+                activeBtn.classList.remove('border', 'border-gold', 'bg-amber-300/15', 'bg-amber-300/10');
+                activeBtn.classList.add('border-2', 'border-rubric', 'bg-rubric/20');
+                const badge = activeBtn.querySelector('span');
+                if (badge) { badge.classList.remove('bg-ink'); badge.classList.add('bg-rubric'); }
+            }
+
+            const data = folioZones[zoneKey];
+            document.getElementById('viewer-badge').textContent = data.badge;
+            document.getElementById('viewer-title').textContent = data.title;
+            document.getElementById('viewer-latin').textContent = data.latin;
+            document.getElementById('viewer-english').textContent = data.english;
+            document.getElementById('viewer-analysis').textContent = data.analysis;
+        }
+
+        function setReaderMode(mode) {
+            const colLatin = document.getElementById('col-latin');
+            const colEnglish = document.getElementById('col-english');
+            const readerGrid = document.getElementById('reader-columns');
+
+            ['parallel', 'english', 'latin'].forEach(m => {
+                const btn = document.getElementById('mode-' + m);
+                btn.className = (m === mode)
+                    ? 'px-2.5 py-1 font-roman text-[11px] uppercase font-bold bg-ink text-paper cursor-pointer'
+                    : 'px-2.5 py-1 font-roman text-[11px] uppercase font-semibold text-ink hover:bg-goldLight cursor-pointer';
+            });
+
+            if (mode === 'parallel') {
+                readerGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-3.5';
+                colLatin.classList.remove('hidden');
+                colEnglish.classList.remove('hidden');
+            } else if (mode === 'english') {
+                readerGrid.className = 'grid grid-cols-1 gap-3.5';
+                colLatin.classList.add('hidden');
+                colEnglish.classList.remove('hidden');
+            } else {
+                readerGrid.className = 'grid grid-cols-1 gap-3.5';
+                colEnglish.classList.add('hidden');
+                colLatin.classList.remove('hidden');
+            }
+        }
+
+        selectZone('text1');
+
+        // Three Lessons Sub-Tabs
+        function switchLesson(lessonKey) {
+            ['nobility', 'nineveh', 'idolatry'].forEach(key => {
+                const panel = document.getElementById('lesson-' + key);
+                const tab = document.getElementById('tab-' + key);
+                if (key === lessonKey) {
+                    panel.classList.remove('hidden');
+                    tab.className = 'lesson-tab px-3.5 py-1.5 font-roman text-xs uppercase tracking-wider font-bold bg-rubric text-paper border border-ink cursor-pointer';
+                } else {
+                    panel.classList.add('hidden');
+                    tab.className = 'lesson-tab px-3.5 py-1.5 font-roman text-xs uppercase tracking-wider font-semibold bg-paperAlt text-ink border border-rule hover:bg-goldLight cursor-pointer';
+                }
+            });
+        }
+
+        // Woodcut Hotspots
+        const hotspotsData = {
+            1: {
+                badge: '¶ NOTA I / V',
+                category: 'Iconographic Irony',
+                title: 'Statue of King Ninus Atop the Gate',
+                desc: 'A crowned statue with scepter honors King Ninus, founder of Nineveh. Placed directly above Schedel’s text condemning idolatry, it creates a deliberate visual irony between royal monuments and pagan worship.',
+                shorthand: 'A European king in royal robes—signaling “ancient royal capital” to 15th-century readers.',
+                ancient: 'Neo-Assyrian lamassu (winged bulls) and mud-brick reliefs—completely unknown to Renaissance Europe.'
+            },
+            2: {
+                badge: '¶ NOTA II / V',
+                category: 'Anachronistic Castle',
+                title: 'Hilltop Gothic Citadel & Viaduct',
+                desc: 'Rising on the upper left hill is a fortified German castle complex with steep pitched roofs and an arched viaduct—resembling Nuremberg’s Kaiserburg.',
+                shorthand: 'Steeply pitched Franconian castle roofs and stone watchtowers.',
+                ancient: 'Nineveh stood on the flat Tigris plain surrounded by massive limestone-faced mud-brick walls.'
+            },
+            3: {
+                badge: '¶ NOTA III / V',
+                category: 'Civic & Sacred Domes',
+                title: 'Domed Basilica & Bell Tower',
+                desc: 'On the upper right stands a domed rotunda and tall campanile resembling European church architecture inside a pre-Christian Assyrian city.',
+                shorthand: 'European church domes conveying civic grandeur and urban wealth.',
+                ancient: 'Housed the Temple of Ishtar and stepped ziggurat terraces rather than European domes.'
+            },
+            4: {
+                badge: '¶ NOTA IV / V',
+                category: 'Medieval Fortifications',
+                title: 'Gatehouse & Counterweight Drawbridge',
+                desc: 'The entrance features a late-medieval European bascule drawbridge with timber lifting beams and heavy stone gatehouse towers.',
+                shorthand: '15th-century German timber drawbridge levers and crenellated masonry.',
+                ancient: 'Nineveh’s fifteen monumental gates were flanked by colossal carved stone guardian bulls.'
+            },
+            5: {
+                badge: '¶ NOTA V / V',
+                category: 'Everyday Surroundings',
+                title: 'Curtain Walls, Bastions & Wooden Fence',
+                desc: 'Curved stone walls, cylindrical towers, half-timbered houses, and a rustic wooden fence translate distant biblical antiquity into everyday German scenery.',
+                shorthand: 'Half-timbered burgher houses, tiled roofs, and local wooden fencing.',
+                ancient: 'Landau & Parshall note printmakers used familiar European architecture so readers could visualize ancient history.'
+            }
+        };
+
+        let activeHotspot = 1;
+
+        function selectHotspot(num) {
+            activeHotspot = num;
+            const item = hotspotsData[num];
+            document.getElementById('hs-badge').textContent = item.badge;
+            document.getElementById('hs-category').textContent = item.category;
+            document.getElementById('hs-title').textContent = item.title;
+            document.getElementById('hs-desc').textContent = item.desc;
+            document.getElementById('hs-1493').textContent = item.shorthand;
+            document.getElementById('hs-ancient').textContent = item.ancient;
+
+            for (let i = 1; i <= 5; i++) {
+                const btn = document.getElementById('hs-' + i);
+                const dot = document.getElementById('dot-' + i);
+                if (i === num) {
+                    btn.className = 'absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 bg-rubric text-paper font-roman text-xs font-bold border border-ink cursor-pointer';
+                    dot.className = 'px-2 py-0.5 font-roman text-xs font-bold bg-rubric text-paper border border-ink cursor-pointer';
+                } else {
+                    btn.className = 'absolute -translate-x-1/2 -translate-y-1/2 px-2 py-0.5 bg-ink text-paper font-roman text-xs font-bold border border-gold cursor-pointer';
+                    dot.className = 'px-2 py-0.5 font-roman text-xs font-bold bg-paperAlt text-ink border border-rule cursor-pointer';
+                }
+            }
+        }
+
+        function stepHotspot(delta) {
+            let next = activeHotspot + delta;
+            if (next > 5) next = 1;
+            if (next < 1) next = 5;
+            selectHotspot(next);
+        }
+
+        function setWoodcutStyle(style) {
+            const btnUncolored = document.getElementById('btn-uncolored');
+            const btnColored = document.getElementById('btn-colored');
+            const sky = document.getElementById('wc-sky');
+
+            if (style === 'colored') {
+                btnColored.className = 'px-2.5 py-1 font-roman text-xs uppercase font-bold bg-rubric text-paper border border-ink cursor-pointer';
+                btnUncolored.className = 'px-2.5 py-1 font-roman text-xs uppercase font-semibold bg-paper text-ink border border-ink hover:bg-goldLight cursor-pointer';
+                sky.setAttribute('fill', '#DCE6EB');
+                document.querySelectorAll('#wc-town-houses polygon, #wc-hill-left polygon').forEach(el => el.setAttribute('fill', '#B85A43'));
+                document.querySelectorAll('#wc-dome-right path:nth-of-type(2)').forEach(el => el.setAttribute('fill', '#8E9AA2'));
+            } else {
+                btnUncolored.className = 'px-2.5 py-1 font-roman text-xs uppercase font-bold bg-ink text-paper border border-ink cursor-pointer';
+                btnColored.className = 'px-2.5 py-1 font-roman text-xs uppercase font-semibold bg-paper text-ink border border-ink hover:bg-goldLight cursor-pointer';
+                sky.setAttribute('fill', '#F4EDE1');
+                document.querySelectorAll('#wc-town-houses polygon, #wc-hill-left polygon').forEach(el => el.setAttribute('fill', 'url(#woodcut-hatch)'));
+                document.querySelectorAll('#wc-dome-right path:nth-of-type(2)').forEach(el => el.setAttribute('fill', 'url(#woodcut-hatch)'));
+            }
+        }
+
+        // Bibliography Filter
+        function filterBibliography() {
+            const query = document.getElementById('bib-search').value.toLowerCase();
+            const category = document.getElementById('bib-filter').value;
+            document.querySelectorAll('.bib-item').forEach(item => {
+                const matchesSearch = item.textContent.toLowerCase().includes(query);
+                const matchesCategory = (category === 'all' || item.getAttribute('data-category') === category);
+                item.classList.toggle('hidden', !(matchesSearch && matchesCategory));
+            });
+        }
+    </script>
+</body>
+</html>
